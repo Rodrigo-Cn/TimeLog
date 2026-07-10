@@ -1,0 +1,81 @@
+<?php
+
+namespace Core\Router;
+
+class Router
+{
+    private array $routes;
+
+    public function get(string $uri, string $controller) {
+        return $this->addMethod(
+            $uri,
+            $controller,
+            'GET'
+        );
+    }
+
+    public function post(string $uri, string $controller) {
+        return $this->addMethod(
+            $uri,
+            $controller,
+            'POST'
+        );        
+    }
+
+    public function put(string $uri, string $controller) {
+        return $this->addMethod(
+            $uri,
+            $controller,
+            'PUT'
+        );       
+    }
+
+    public function patch(string $uri, string $controller) {
+        return $this->addMethod(
+            $uri,
+            $controller,
+            'PATCH'
+        );
+    }
+
+    public function delete(string $uri, string $controller) {
+        return $this->addMethod(
+            $uri,
+            $controller,
+            'DELETE'
+        );
+    }
+
+    private function addMethod(string $uri, string $controller, string $method): self
+    {
+        $this->routes[] = [
+            'uri' => $uri,
+            'controller' => $controller,
+            'method' => $method
+        ];
+
+        return $this;
+    }
+
+    public function findRoute(string $uri, string $method): void
+    {
+        foreach ($this->routes as $route) {
+            if ($route['uri'] === $uri && $route['method'] === $method) {
+                $this-> callController($route['controller']);
+
+                return;
+            }
+        }
+
+        throw new \Exception('Route not found.');
+    }
+
+    private function callController(string $controller): void
+    {
+        [$class, $method] = explode('@', $controller);
+
+        $class = "App\\Controller\\{$class}";
+
+        (new $class())->$method();
+    }
+}
