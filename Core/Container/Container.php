@@ -18,7 +18,7 @@ class Container implements ContainerInterface
     public function get(string $id)
     {
         if (!$this->has($id)) {
-            throw new Exception("Instance {$id} not found.");
+            return $this->build($id);
         }
 
         $concrete = $this->instances[$id];
@@ -29,7 +29,7 @@ class Container implements ContainerInterface
 
         return $this->build($concrete);
     }
-    
+        
     public function has(string $id): bool
     {
         return array_key_exists($id, $this->instances);
@@ -80,7 +80,7 @@ class Container implements ContainerInterface
         }
     }
 
-    public function instance()
+    public static function instance()
     {
         if (!isset(self::$instance)){
             self::$instance = new self();

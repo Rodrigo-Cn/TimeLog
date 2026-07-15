@@ -74,7 +74,7 @@ class Router
     {
         [$class, $method] = explode('@', $controller);
 
-        $class = "App\\Controller\\{$class}";
+        $class = "App\\Controllers\\{$class}";
 
         (new $class())->$method();
     }
