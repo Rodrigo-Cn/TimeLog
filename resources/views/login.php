@@ -70,7 +70,7 @@
 
             </div>
 
-            <form class="mt-10 space-y-6">
+            <form class="mt-10 space-y-6" method="POST" action="/login">
 
                 <div>
 
@@ -80,6 +80,7 @@
 
                     <input
                         type="email"
+                        name="email"
                         placeholder="Digite seu e-mail"
                         class="mt-2 w-full rounded-xl bg-white/10 border border-white/10 text-white placeholder-slate-400 px-4 py-3 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/40">
 
@@ -105,6 +106,7 @@
                         <input
                             id="password"
                             type="password"
+                            name="password"
                             placeholder="Digite sua senha"
                             class="w-full rounded-xl bg-white/10 border border-white/10 text-white placeholder-slate-400 px-4 py-3 pr-12 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/40">
 
@@ -143,17 +145,6 @@
                 </button>
 
             </form>
-
-            <div class="mt-8 text-center text-slate-300 text-sm">
-
-                Não possui uma conta?
-
-                <a href="#"
-                   class="text-cyan-300 hover:text-cyan-200 font-semibold">
-                    Criar conta
-                </a>
-
-            </div>
 
         </div>
 
