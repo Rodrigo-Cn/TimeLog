@@ -123,20 +123,6 @@
 
                 </div>
 
-                <div class="flex items-center justify-between">
-
-                    <label class="flex items-center gap-2 text-sm text-slate-200">
-
-                        <input
-                            type="checkbox"
-                            class="rounded border-slate-500 text-cyan-500">
-
-                        Lembrar-me
-
-                    </label>
-
-                </div>
-
                 <button
                     class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold transition duration-300 shadow-lg shadow-cyan-500/40 hover:scale-[1.02]">
 

@@ -9,9 +9,11 @@ class Model
 {
     protected static string $table = '';
     protected static array $fillable = [];
+
     protected array $values = [];
     protected string $query = '';
     protected array $bindings = [];
+
     private Database $database;
 
     public function __construct(array $values = [])
@@ -66,7 +68,7 @@ class Model
     {
         try {
             $objects = $this->database
-                ->query($this->query)
+                ->query($this->query, $this->bindings)
                 ->fetchAll(PDO::FETCH_ASSOC);
 
             $values = [];
@@ -76,6 +78,20 @@ class Model
             }
 
             return $values;
+        } finally {
+            $this->reset();
+        }
+    }
+
+    public function first(): ?static
+    {
+        try {
+            $object = $this->database
+                ->query($this->query, $this->bindings)
+                ->fetch(PDO::FETCH_ASSOC);
+
+            return $object ? new static($object) : null;
+
         } finally {
             $this->reset();
         }

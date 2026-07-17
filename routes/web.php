@@ -8,5 +8,6 @@ use Core\Router\Router;
 $router = container(Router::class);
 
 $router->get('/login', 'LoginController@index');
+$router->post('/login', 'LoginController@authenticate');
 
 container()->set(Router::class, $router);

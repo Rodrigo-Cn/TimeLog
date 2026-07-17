@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Core\Database;
 
 use PDO;
+use PDOStatement;
 
 class Database
 {
@@ -13,7 +14,7 @@ class Database
     public function __construct()
     {
         $config = require __DIR__ . '/../../config/database.php';
-        
+
         $dsn = sprintf(
             '%s:host=%s;dbname=%s;port=%s',
             $config['driver'],
@@ -29,15 +30,22 @@ class Database
         );
     }
 
-    public function getConnection()
+    public function getConnection(): PDO
     {
         return $this->connection;
     }
 
-    public function query(string $query)
+    public function prepare(string $query): PDOStatement
     {
-        $statement = $this->connection->prepare($query);
-        $statement->execute();
+        return $this->connection->prepare($query);
+    }
+
+    public function query(string $query, array $bindings = []): PDOStatement
+    {
+        $statement = $this->prepare($query);
+
+        $statement->execute($bindings);
+
         return $statement;
     }
 }

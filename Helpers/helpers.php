@@ -31,3 +31,24 @@ if (!function_exists('container')) {
         return $container;
     }
 }
+
+if (!function_exists('basePath')) {
+    function basePath(string $path = ''): string
+    {
+        return dirname(__DIR__) . '/' . $path;
+    }
+}
+
+if (!function_exists('resourcePath')) {
+    function resourcePath(string $path): string
+    {
+        return basePath('/resources/' . $path);
+    }
+}
+
+if (!function_exists('view')) {
+    function view(string $view): string
+    {
+        return resourcePath('/views/' . $view . '.php');
+    }
+}
