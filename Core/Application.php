@@ -9,7 +9,9 @@ use Core\Router\Router;
 class Application
 {
     private array $bootstraps = [
+        \Core\Bootstrap\Timezone::class,
         \Core\Bootstrap\LoadEnv::class,
+        \Core\Bootstrap\InitSession::class,
     ];
 
     public function Bootstrap()

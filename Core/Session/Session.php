@@ -61,20 +61,27 @@ class Session
         return $this;
     }
 
+    public function getFlash(string $key, mixed $default = null): mixed
+    {
+        return $this->get("flash.old.$key") ?? $default;
+    }
+
     public function error(string $key): ?string
     {
-        $error = $this->get("flash.old.errors.$key");
+        $error = $this->getFlash("errors.$key");
 
         return is_array($error) ? ($error[0] ?? null) : $error;
     }
 
     public function old(string $key, mixed $default = null): mixed
     {
-        return $this->get("flash.old.input.$key") ?? $default;
+        return $this->getFlash("input.$key") ?? $default;
     }
 
     public function input(array $input): self
     {
+        $input = (new ManipulateInput($input))->handle();
+
         $this->flash('input', $input);
 
         return $this;
