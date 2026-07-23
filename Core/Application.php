@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Core;
 
+use Core\Middlewares\Middleware;
 use Core\Router\Router;
 
 class Application
@@ -20,6 +21,7 @@ class Application
             (new $bootstrap)->handle();
         }
 
+        $this->handleGlobalMidlewares();
         $this->handleRoute();
     }
 
@@ -28,5 +30,12 @@ class Application
         $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
         $method = $_SERVER['REQUEST_METHOD'];
         container()->get(Router::class)->findRoute($uri, $method);
+    }
+
+    private function handleGlobalMidlewares()
+    {
+        foreach (Middleware::getGlobalMiddlewares() as $middleware) {
+            container($middleware)->handle();
+        }
     }
 }
