@@ -2,6 +2,8 @@
 
 namespace Core\Router;
 
+use Core\Middlewares\Middleware;
+
 class Router
 {
     private array $routes;
@@ -61,6 +63,10 @@ class Router
     {
         foreach ($this->routes as $route) {
             if ($route['uri'] === $uri && $route['method'] === $method) {
+                foreach ($route['middlewares'] ?? [] as $middleare) {
+                    $this->callMiddleware($middleare);
+                }
+
                 $this-> callController($route['controller']);
 
                 return;
@@ -70,6 +76,11 @@ class Router
         throw new \Exception('Route not found.');
     }
 
+    public function only(mixed ...$middleares) 
+    {
+        $this->routes[array_key_last($this->routes)]['middlewares'] = $middleares;
+    }
+
     private function callController(string $controller): void
     {
         [$class, $method] = explode('@', $controller);
@@ -77,5 +88,12 @@ class Router
         $class = "App\\Controllers\\{$class}";
 
         (new $class())->$method();
+    }
+
+    private function callMiddleware(string $middleware): void
+    {
+        $class = Middleware::getMiddleware($middleware);
+
+        (new $class())->handle();
     }
 }
