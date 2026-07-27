@@ -3,11 +3,16 @@
 namespace App\Controllers;
 
 use App\Models\User;
+use Core\Auth\Authentication;
+use Core\Session\Session;
 use Core\Validation\Validator;
 
 class LoginController
 {
-    public function __construct() {}
+    public function __construct(
+        private Session $session,
+        private Authentication $auth
+    ) {}
 
     public function index()
     {
@@ -36,25 +41,16 @@ class LoginController
 
         if ($validator->passes()) {
 
-            $user = (new User())
-                ->select()
-                ->where([
-                    'email' => $_POST['email']
-                ])
-                ->first();
-
-            if (!$user) {
-                dd('Usuário não encontrado');
+            if (!$this->auth->attempt($_POST['email'], $_POST['password'])) {
+                $this->session->flash('error', 'Usuário ou senha incorretos');
+                redirect('/login');
             }
 
-            if (!password_verify($_POST['password'], $user->password)) {
-                dd('Senha inválida');
-            }
-
-            dd('Login realizado', $user);
-
+            redirect('/');
         } else {
-            dd($validator->getErrors());
+            $this->session->withErrors($validator->getErrors());
+            $this->session->input($_POST);
+            redirect('/login');
         }
     }
 }

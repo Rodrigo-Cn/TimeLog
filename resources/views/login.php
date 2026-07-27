@@ -6,31 +6,32 @@
     <title>TimeLog - Login</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/assets/javascript/login.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        body{
-            font-family: 'Inter', sans-serif;
-        }
-
-        .glass{
-            backdrop-filter: blur(18px);
-            background: rgba(255,255,255,.10);
-            border:1px solid rgba(255,255,255,.15);
-        }
-
-        .bg-grid{
-            background-image:
-            linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
-            background-size:40px 40px;
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/login.css">
+    <link rel="icon" type="image/png" href="/assets/images/logo.png">
 </head>
 
 <body class="min-h-screen bg-slate-950 overflow-hidden">
+
+    <div id="notifications"
+        class="fixed top-5 right-5 z-50 flex flex-col gap-3">
+
+        <?php if (!empty(flash('error'))): ?>
+
+            <div class="notification bg-red-500 text-white rounded-xl shadow-xl px-6 py-4 flex items-center gap-4">
+                <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+
+                <span class="flex-1">
+                    <?= flash('error') ?>
+                </span>
+            </div>
+
+        <?php endif; ?>
+    </div>
 
     <div class="absolute inset-0 bg-gradient-to-br from-cyan-600 via-blue-900 to-slate-950"></div>
     <div class="absolute inset-0 bg-grid"></div>
@@ -79,8 +80,9 @@
                     </label>
 
                     <input
-                        type="email"
+                        type="text"
                         name="email"
+                        value="<?= old('email') ?>"
                         placeholder="Digite seu e-mail"
                         class="mt-2 w-full rounded-xl bg-white/10 border border-white/10 text-white placeholder-slate-400 px-4 py-3 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/40">
 
@@ -135,19 +137,5 @@
         </div>
 
     </div>
-
-<script>
-function togglePassword(){
-
-    const input = document.getElementById("password");
-
-    input.type =
-        input.type === "password"
-        ? "text"
-        : "password";
-
-}
-</script>
-
 </body>
 </html>
