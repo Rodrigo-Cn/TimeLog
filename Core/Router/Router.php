@@ -59,7 +59,7 @@ class Router
         return $this;
     }
 
-    public function findRoute(string $uri, string $method): void
+    public function findRoute(string|null $uri, string $method): void
     {
         foreach ($this->routes as $route) {
             if ($route['uri'] === $uri && $route['method'] === $method) {
@@ -73,7 +73,7 @@ class Router
             }
         }
 
-        throw new \Exception('Route not found.');
+        abort();
     }
 
     public function only(mixed ...$middleares) 
@@ -87,13 +87,13 @@ class Router
 
         $class = "App\\Controllers\\{$class}";
 
-        (new $class())->$method();
+        container($class)->$method();
     }
 
     private function callMiddleware(string $middleware): void
     {
         $class = Middleware::getMiddleware($middleware);
 
-        (new $class())->handle();
+        container($class)->handle();
     }
 }

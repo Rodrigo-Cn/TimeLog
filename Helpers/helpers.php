@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Core\Container\Container;
+use Core\Session\Session;
 
 if (!function_exists('dd')) {
     function dd(mixed ...$vars)
@@ -50,5 +51,45 @@ if (!function_exists('view')) {
     function view(string $view): string
     {
         return resourcePath('/views/' . $view . '.php');
+    }
+}
+
+if (!function_exists('abort')) {
+    function abort(int $code = 404): never
+    {
+        http_response_code($code);
+
+        require view('fallback');
+
+        exit;
+    }
+}
+
+if (!function_exists('partial')) {
+    function partial(string $view): string
+    {
+        return view("includes/{$view}");
+    }
+}
+
+if (!function_exists('redirect')) {
+    function redirect(string $path): never
+    {
+        header("Location: {$path}");
+        exit;
+    }
+}
+
+if (!function_exists('flash')) {
+    function flash(string $key)
+    {
+        return container(Session::class)->getFlash($key) ?? null;
+    }
+}
+
+if (!function_exists('old')) {
+    function old(string $key)
+    {
+        return container(Session::class)->old($key) ?? null;
     }
 }
