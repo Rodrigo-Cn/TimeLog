@@ -92,4 +92,24 @@ class Session
         $this->put('flash.old', $this->get('flash.new') ?? []);
         $this->put('flash.new', []);
     }
+
+    public function forget(string $key): self
+    {
+        $keys = explode('.', $key);
+        $session =& $_SESSION;
+
+        while (count($keys) > 1) {
+            $key = array_shift($keys);
+
+            if (!isset($session[$key]) || !is_array($session[$key])) {
+                return $this;
+            }
+
+            $session =& $session[$key];
+        }
+
+        unset($session[array_shift($keys)]);
+
+        return $this;
+    }
 }

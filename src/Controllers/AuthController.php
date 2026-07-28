@@ -2,16 +2,14 @@
 
 namespace App\Controllers;
 
-use App\Models\User;
 use Core\Auth\Authentication;
 use Core\Session\Session;
 use Core\Validation\Validator;
 
-class LoginController
+class AuthController
 {
     public function __construct(
-        private Session $session,
-        private Authentication $auth
+        private Session $session
     ) {}
 
     public function index()
@@ -41,7 +39,7 @@ class LoginController
 
         if ($validator->passes()) {
 
-            if (!$this->auth->attempt($_POST['email'], $_POST['password'])) {
+            if (!container(Authentication::class)->attempt($_POST['email'], $_POST['password'])) {
                 $this->session->flash('error', 'Usuário ou senha incorretos');
                 redirect('/login');
             }
@@ -52,5 +50,11 @@ class LoginController
             $this->session->input($_POST);
             redirect('/login');
         }
+    }
+
+    public function logout()
+    {
+        container(Authentication::class)->logout();
+        redirect('login');
     }
 }

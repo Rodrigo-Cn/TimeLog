@@ -13,6 +13,7 @@ class Application
         \Core\Bootstrap\Timezone::class,
         \Core\Bootstrap\LoadEnv::class,
         \Core\Bootstrap\InitSession::class,
+        \Core\Bootstrap\StartAuthentication::class,
     ];
 
     public function Bootstrap()

@@ -21,6 +21,8 @@ class Authentication
             return false;
         }
 
+        session_regenerate_id(true);
+
         $this->session->put('user.id', $user->id);
 
         return true;
@@ -55,9 +57,9 @@ class Authentication
         return null;
     }
 
-    // TO DO
     public function logout()
     {
-
+        $this->session->forget('user.id');
+        session_regenerate_id(true);
     }
 }

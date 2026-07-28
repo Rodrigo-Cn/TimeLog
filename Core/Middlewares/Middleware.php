@@ -9,7 +9,7 @@ class Middleware
     private static array $globalMiddlewares = [];
 
     private static array $middlewares = [
-        'auth' => CheckAuthentication::class
+        'auth' => CheckAuthenticationMiddleware::class
     ];
 
     public static function getGlobalMiddlewares(): array
