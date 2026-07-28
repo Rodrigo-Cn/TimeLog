@@ -8,6 +8,8 @@ use Core\Session\Session;
 
 class Authentication
 {
+    public ?object $user = null;
+
     public function __construct(
         protected Database $database,
         protected Session $session,
@@ -48,13 +50,16 @@ class Authentication
             ->first();
     }
 
-    public function user()
+    public function attachUser(): void
     {
         if ($userId = $this->session->get('user.id')) {
-            return $this->getUserById($userId);
+            $this->user = $this->getUserById($userId);
         }
+    }
 
-        return null;
+    public function user()
+    {
+        return $this->user;
     }
 
     public function logout()

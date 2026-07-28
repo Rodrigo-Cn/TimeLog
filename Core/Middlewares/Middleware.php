@@ -6,7 +6,9 @@ use InvalidArgumentException;
 
 class Middleware
 {
-    private static array $globalMiddlewares = [];
+    private static array $globalMiddlewares = [
+        InitUserMiddleware::class
+    ];
 
     private static array $middlewares = [
         'auth' => CheckAuthenticationMiddleware::class
