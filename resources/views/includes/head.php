@@ -154,7 +154,7 @@
                         </div>
 
                         <span class="font-semibold text-lg">
-                            Rodrigo Costa
+                            <?= user()->name ?>
                         </span>
 
                         <i class="fa-solid fa-chevron-down"></i>
@@ -165,8 +165,8 @@
                         class="hidden absolute right-0 top-16 w-60 bg-white rounded-xl shadow-xl overflow-hidden">
 
                         <div class="px-5 py-4 border-b">
-                            <p class="font-semibold text-gray-800">Rodrigo Costa</p>
-                            <p class="text-sm text-gray-500">Administrador</p>
+                            <p class="font-semibold text-gray-800"><?= user()->name ?></p>
+                            <p class="text-sm text-gray-500"><?= user()->is_admin ? 'Administrador' : 'Colaborador' ?></p>
                         </div>
 
                         <a href="/perfil"
@@ -191,37 +191,37 @@
                 <div id="notifications"
                     class="fixed top-5 right-5 z-50 flex flex-col gap-3">
 
-                    <?php if (!empty($success)): ?>
+                    <?php if (!empty(flash('success'))): ?>
 
                         <div class="notification bg-green-500 text-white rounded-xl shadow-xl px-6 py-4 flex items-center gap-4">
                             <i class="fa-solid fa-circle-check text-2xl"></i>
 
                             <span class="flex-1">
-                                <?= $success ?>
+                                <?= flash('success') ?>
                             </span>
                         </div>
 
                     <?php endif; ?>
 
-                    <?php if (!empty($error)): ?>
+                    <?php if (!empty(flash('error'))): ?>
 
                         <div class="notification bg-red-500 text-white rounded-xl shadow-xl px-6 py-4 flex items-center gap-4">
                             <i class="fa-solid fa-circle-xmark text-2xl"></i>
 
                             <span class="flex-1">
-                                <?= $error ?>
+                                <?= flash('error') ?>
                             </span>
                         </div>
 
                     <?php endif; ?>
 
-                    <?php if (!empty($info)): ?>
+                    <?php if (!empty(flash('info'))): ?>
 
                         <div class="notification bg-blue-500 text-white rounded-xl shadow-xl px-6 py-4 flex items-center gap-4">
                             <i class="fa-solid fa-circle-info text-2xl"></i>
 
                             <span class="flex-1">
-                                <?= $info ?>
+                                <?= flash('info') ?>
                             </span>
                         </div>
 

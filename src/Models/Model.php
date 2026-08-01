@@ -46,6 +46,62 @@ class Model
         return $this;
     }
 
+    public function insert(): int
+    {
+        $columns = implode(', ', static::$fillable);
+
+        $placeholders = implode(', ', array_fill(0, count(static::$fillable), '?'));
+
+        $this->bindings = [];
+
+        foreach (static::$fillable as $column) {
+            $this->bindings[] = $this->values[$column] ?? null;
+        }
+
+        $this->query = "INSERT INTO " . static::$table .
+            " ({$columns}) VALUES ({$placeholders})";
+
+        try {
+            $this->database->query($this->query, $this->bindings);
+
+            return (int) $this->database->lastInsertId();
+        } finally {
+            $this->reset();
+        }
+    }
+
+    public function update(): int
+    {
+        $fillable = array_values(array_filter(
+            static::$fillable,
+            fn($column) => $column !== 'id'
+        ));
+
+        $placeholders = implode(', ', array_map(
+            fn($column) => "{$column} = ?",
+            $fillable
+        ));
+
+        $this->bindings = [];
+
+        foreach ($fillable as $column) {
+            $this->bindings[] = $this->values[$column] ?? null;
+        }
+
+        $this->bindings[] = $this->values['id'];
+
+        $this->query = "UPDATE " . static::$table .
+            " SET {$placeholders} WHERE id = ?";
+
+        try {
+            return $this->database
+                ->query($this->query, $this->bindings)
+                ->rowCount();
+        } finally {
+            $this->reset();
+        }
+    }
+
     public function where(array $filters = []): static
     {
         if (empty($filters)) {

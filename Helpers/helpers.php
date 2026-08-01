@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Core\Auth\Authentication;
 use Core\Container\Container;
 use Core\Session\Session;
 
@@ -91,5 +92,12 @@ if (!function_exists('old')) {
     function old(string $key)
     {
         return container(Session::class)->old($key) ?? null;
+    }
+}
+
+if (!function_exists('user')) {
+    function user()
+    {
+        return container(Authentication::class)->user();
     }
 }

@@ -48,4 +48,9 @@ class Database
 
         return $statement;
     }
+
+    public function lastInsertId(): string
+    {
+        return $this->connection->lastInsertId();
+    }
 }
