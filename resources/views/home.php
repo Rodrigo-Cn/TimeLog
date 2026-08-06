@@ -24,11 +24,6 @@
         <h2 class="text-4xl font-bold text-gray-800">
             <?= date('d/m/Y h:i') ?>
         </h2>
-
-        <p class="text-xl text-gray-500 mt-2">
-            De Sexta-feira - 07:42 até o momento
-        </p>
-
     </div>
 
     <div class="grid grid-cols-2 gap-20 px-20 py-16">

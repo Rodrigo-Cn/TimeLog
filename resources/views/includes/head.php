@@ -94,11 +94,13 @@
                     <div>
 
                         <h2 class="text-4xl font-bold text-blue-600">
-                            04:23
+                            <?= isset($workingHourToday)
+                                ? ($workingHourToday->getWorkedTime() ?? '00:00')
+                                : '00:00' ?>
                         </h2>
 
                         <p class="text-gray-500">
-                            Hora Trabalhada
+                            Horas Trabalhadas
                         </p>
 
                     </div>
@@ -117,7 +119,9 @@
                     <div>
 
                         <h2 class="text-4xl font-bold text-red-500">
-                            18:00
+                            <?= isset($workingHourToday)
+                                ? ($workingHourToday->getExitTime() ?? '00:00')
+                                : '00:00' ?>
                         </h2>
 
                         <p class="text-gray-500">
