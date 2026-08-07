@@ -55,6 +55,15 @@ class WorkingHour extends Model
         return gmdate('H:i:s', $seconds);
     }
 
+    public function getWorkedSeconds(): int
+    {
+        $seconds =
+            $this->getPeriodSeconds($this->time1, $this->time2) +
+            $this->getPeriodSeconds($this->time3, $this->time4);
+
+        return $seconds;
+    }
+
     public function getLunchTime(): string
     {
         $seconds = $this->getPeriodSeconds($this->time2, $this->time3);

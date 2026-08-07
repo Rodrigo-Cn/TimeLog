@@ -36,6 +36,8 @@ class WorkingHourController
             } else {
                 $newWorkedTime = $workingHourToday->verifyWorkedTime();
 
+                $workingHourToday->worked_time = $workingHourToday->getWorkedSeconds();;
+
                 $workingHourToday->$newWorkedTime = date('H:i:s');
 
                 $workingHourToday->update();
