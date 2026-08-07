@@ -40,4 +40,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
+    activeClock();
 });
+
+function addsOneSecond(hour, minute, second)
+{
+    const date = new Date();
+    date.setHours(parseInt(hour));
+    date.setMinutes(parseInt(minute));
+    date.setSeconds(parseInt(second) + 1);
+
+    hour = `${date.getHours()}`.padStart(2,0);
+    minute = `${date.getMinutes()}`.padStart(2,0);
+    second = `${date.getSeconds()}`.padStart(2,0);
+
+    return `${hour}:${minute}:${second}`;
+}
+
+function activeClock()
+{
+    const clock = document.querySelector('.active-clock');
+    if(!clock) return;
+
+    setInterval(function() {
+        parts = clock.innerHTML.trim().split(':');;
+        clock.innerHTML = addsOneSecond(...parts); 
+    }, 1000)
+}

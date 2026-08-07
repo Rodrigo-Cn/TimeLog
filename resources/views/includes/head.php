@@ -93,7 +93,16 @@
 
                     <div>
 
-                        <h2 class="text-4xl font-bold text-blue-600">
+                        <?php
+                            /** @var \App\Models\WorkingHour|null $workingHourToday */
+                        ?>
+                        <h2 class="text-4xl font-bold text-blue-600 <?= 
+                            (!$workingHourToday?->time1 ||
+                            ($workingHourToday?->time1 && !$workingHourToday?->time2) ||
+                            ($workingHourToday?->time3 && !$workingHourToday?->time4))
+                            ? 'active-clock'
+                            : '' 
+                        ?>">
                             <?= isset($workingHourToday)
                                 ? ($workingHourToday->getWorkedTime() ?? '00:00')
                                 : '00:00' ?>
