@@ -2,10 +2,12 @@
 
 namespace App\Controllers;
 
+use App\Models\User;
 use App\Models\WorkingHour;
+use Core\Validation\Validator;
 use Core\Session\Session;
+use Carbon\Carbon;
 use Exception;
-use Throwable;
 
 class WorkingHourController
 {
@@ -49,5 +51,79 @@ class WorkingHourController
         }
 
         require redirect('/');
+    }
+
+    public function monthReport()
+    {
+        $rules = [];
+
+        if (!empty($_GET['user_id'])) {
+            $rules['user_id'] = ['string'];
+        }
+
+        if (!empty($_GET['date'])) {
+            $rules['date'] = ['date'];
+        }
+
+        $validator = new Validator($rules, $_GET);
+
+        if (!empty($rules) && $validator->fails()) {
+            $this->session->flash('error', 'Filtro aplicado está no formato incorreto!');
+            redirect('/month/report');
+        } else if (!empty($_GET) && $validator->passes()) {
+            $workingHoursReport = (new WorkingHour())
+                ->select()
+                ->where(!empty($_GET['user_id']) ? ['user_id' => $_GET['user_id']] : [])
+                ->between(
+                    'work_date',
+                    !empty($_GET['date']) ? [
+                        "{$_GET['date']}-01",
+                        date('Y-m-t', strtotime("{$_GET['date']}-01"))
+                    ] : [
+                        date('Y-m-01'),
+                        date('Y-m-t')
+                    ]
+                )
+                ->get();
+        } else {
+            $workingHoursReport = (new WorkingHour())
+                ->select()
+                ->where(!empty($_GET['user_id']) ? ['user_id' => $_GET['user_id']] : [])
+                ->between(
+                    'work_date',
+                    !empty($_GET['date']) ? [
+                        "{$_GET['date']}-01",
+                        date('Y-m-t', strtotime("{$_GET['date']}-01"))
+                    ] : [
+                        date('Y-m-01'),
+                        date('Y-m-t')
+                    ]
+                )
+                ->get();
+        }
+
+        $users = (new User())
+            ->select('id, name')
+            ->where([
+                'is_Admin' => 0
+            ])
+            ->get();
+
+        foreach ($workingHoursReport as $workingHour) {
+            $dateForm = Carbon::parse($workingHour->work_date)
+                ->locale('pt_BR');
+            $workingHour->work_date = $dateForm->translatedFormat('d \d\e F \d\e Y');
+
+            $workingHour->worked_time = $workingHour->worked_time
+                ? gmdate('H:i:s', $workingHour->worked_time)
+                : '00:00:00';
+        }
+
+        require view('month_report');
+    }
+
+    public function weekReport()
+    {
+        require view('week_report');
     }
 }

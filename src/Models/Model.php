@@ -115,7 +115,25 @@ class Model
             $this->bindings[] = $value;
         }
 
-        $this->query .= ' WHERE ' . implode(' AND ', $conditions);
+        $connector = stripos($this->query, ' WHERE ') === false ? ' WHERE ' : ' AND ';
+
+        $this->query .= $connector . implode(' AND ', $conditions);
+
+        return $this;
+    }
+
+    public function between(string $column, array $filters = []): static
+    {
+        if (count($filters) !== 2) {
+            return $this;
+        }
+
+        $connector = stripos($this->query, ' WHERE ') === false ? ' WHERE ' : ' AND ';
+
+        $this->query .= "{$connector}{$column} BETWEEN ? AND ?";
+
+        $this->bindings[] = $filters[0];
+        $this->bindings[] = $filters[1];
 
         return $this;
     }

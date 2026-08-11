@@ -2,6 +2,8 @@
 
 namespace Core\Validation\Traits;
 
+use DateTime;
+
 trait Validates
 {
     public function required(mixed $value): bool
@@ -43,5 +45,18 @@ trait Validates
     public function string(mixed $value): bool
     {
         return is_string($value);
+    }
+
+    public function integer(mixed $value): bool
+    {
+        return is_integer($value);
+    }
+
+    public function date(mixed $value): bool
+    {
+        $dateObject = DateTime::createFromFormat('Y-m', $value);
+
+        return $dateObject
+            && $dateObject->format('Y-m') === $value;
     }
 }

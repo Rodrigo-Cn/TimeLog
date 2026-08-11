@@ -73,7 +73,7 @@ class WorkingHour extends Model
 
     public function getExitTime(): string
     {
-        if(empty($this->time1)) {
+        if(!$this->time1) {
             return '00:00:00';
         }
 

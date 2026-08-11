@@ -40,8 +40,11 @@
 
             <nav class="mt-6 px-5 space-y-2">
 
-                <a href="#"
-                    class="flex items-center gap-4 px-4 py-4 rounded-xl bg-blue-50 text-blue-600 font-semibold">
+                <a href="/"
+                    class="
+                        flex items-center gap-4 px-4 py-4 rounded-xl
+                        <?= is_router('/') ? 'text-blue-600 bg-blue-50 font-semibold' : '' ?>
+                ">
 
                     <i class="fa-regular fa-clock text-lg"></i>
 
@@ -49,8 +52,11 @@
 
                 </a>
 
-                <a href="#"
-                    class="flex items-center gap-4 px-4 py-4 rounded-xl hover:bg-gray-100">
+                <a href="/month/report"
+                    class="
+                        flex items-center gap-4 px-4 py-4 rounded-xl
+                        <?= is_router('/month/report') ? 'text-blue-600 bg-blue-50 font-semibold' : '' ?>
+                ">
 
                     <i class="fa-regular fa-calendar"></i>
 
@@ -58,7 +64,7 @@
 
                 </a>
 
-                <a href="#"
+                <a href="/week/report"
                     class="flex items-center gap-4 px-4 py-4 rounded-xl hover:bg-gray-100">
 
                     <i class="fa-solid fa-chart-column"></i>
@@ -82,6 +88,8 @@
 
             <div class="p-5 space-y-5">
 
+                <?php if (isset($workingHourToday)): ?>
+
                 <div class="bg-gray-50 rounded-2xl p-5 flex items-center gap-4">
 
                     <div
@@ -97,15 +105,12 @@
                             /** @var \App\Models\WorkingHour|null $workingHourToday */
                         ?>
                         <h2 class="text-4xl font-bold text-blue-600 <?= 
-                            (!$workingHourToday?->time1 ||
-                            ($workingHourToday?->time1 && !$workingHourToday?->time2) ||
+                            (($workingHourToday?->time1 && !$workingHourToday?->time2) ||
                             ($workingHourToday?->time3 && !$workingHourToday?->time4))
                             ? 'active-clock'
                             : '' 
                         ?>">
-                            <?= isset($workingHourToday)
-                                ? ($workingHourToday->getWorkedTime() ?? '00:00')
-                                : '00:00' ?>
+                            <?= $workingHourToday->getWorkedTime() ?? '00:00' ?>
                         </h2>
 
                         <p class="text-gray-500">
@@ -128,9 +133,7 @@
                     <div>
 
                         <h2 class="text-4xl font-bold text-red-500">
-                            <?= isset($workingHourToday)
-                                ? ($workingHourToday->getExitTime() ?? '00:00')
-                                : '00:00' ?>
+                            <?= $workingHourToday->getExitTime() ?? '00:00' ?>
                         </h2>
 
                         <p class="text-gray-500">
@@ -140,6 +143,8 @@
                     </div>
 
                 </div>
+
+                <?php endif; ?>
 
             </div>
 

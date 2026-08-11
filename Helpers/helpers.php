@@ -101,3 +101,10 @@ if (!function_exists('user')) {
         return container(Authentication::class)->user();
     }
 }
+
+if (!function_exists('is_router')) {
+    function is_router(string $router)
+    {
+        return $_SERVER['REQUEST_URI'] === $router;
+    }
+}
