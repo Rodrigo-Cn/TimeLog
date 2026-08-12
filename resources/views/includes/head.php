@@ -53,7 +53,7 @@
                     </a>
                 <?php endif; ?>
 
-                <?php if (!is_admin()): ?>
+                <?php if (is_admin()): ?>
                     <a href="/month/report"
                         class="
                             flex items-center gap-4 px-4 py-4 rounded-xl
@@ -67,18 +67,21 @@
                     </a>
                 <?php endif; ?>
 
-                <?php if (!is_admin()): ?>
-                    <a href="/week/report"
-                        class="flex items-center gap-4 px-4 py-4 rounded-xl hover:bg-gray-100">
+                <?php if (is_admin()): ?>
+                    <a href="/manage/report"
+                        class="
+                            flex items-center gap-4 px-4 py-4 rounded-xl
+                            <?= is_router('/manage/report') ? 'text-blue-600 bg-blue-50 font-semibold' : '' ?>
+                    ">
 
                         <i class="fa-solid fa-chart-column"></i>
 
-                        Relatório Semanal
+                        Relatório Gerencial
 
                     </a>
                 <?php endif; ?>
 
-                <?php if (!is_admin()): ?>
+                <?php if (is_admin()): ?>
                     <a href="#"
                         class="flex items-center gap-4 px-4 py-4 rounded-xl hover:bg-gray-100">
 

@@ -122,8 +122,38 @@ class WorkingHourController
         require view('month_report');
     }
 
-    public function weekReport()
+    public function manageReport()
     {
-        require view('week_report');
+        $employees = (new User())
+            ->select('id, name')
+            ->where(['is_admin' => 0])
+            ->get();
+
+        $monthWorkingHours = (new WorkingHour())
+            ->select()
+            ->between('work_date', [date('Y-m-01'), date('Y-m-t')])
+            ->get();
+
+        $todayWorkingHours = (new WorkingHour())
+            ->select()
+            ->where(['work_date' => date('Y-m-d')])
+            ->get();
+
+        $employeesWithClockIn = array_flip(array_map(
+            fn(WorkingHour $workingHour) => $workingHour->user_id,
+            $todayWorkingHours
+        ));
+
+        $absentEmployees = array_values(array_filter(
+            $employees,
+            fn(User $employee) => !isset($employeesWithClockIn[$employee->id])
+        ));
+
+        $monthWorkedSeconds = array_sum(array_map(
+            fn(WorkingHour $workingHour) => (int) $workingHour->worked_time,
+            $monthWorkingHours
+        ));
+
+        require view('manage_report');
     }
 }
