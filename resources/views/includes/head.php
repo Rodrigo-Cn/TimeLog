@@ -39,48 +39,55 @@
             </div>
 
             <nav class="mt-6 px-5 space-y-2">
+                <?php if (!is_admin()): ?>
+                    <a href="/"
+                        class="
+                            flex items-center gap-4 px-4 py-4 rounded-xl
+                            <?= is_router('/') ? 'text-blue-600 bg-blue-50 font-semibold' : '' ?>
+                    ">
 
-                <a href="/"
-                    class="
-                        flex items-center gap-4 px-4 py-4 rounded-xl
-                        <?= is_router('/') ? 'text-blue-600 bg-blue-50 font-semibold' : '' ?>
-                ">
+                        <i class="fa-regular fa-clock text-lg"></i>
 
-                    <i class="fa-regular fa-clock text-lg"></i>
+                        Registrar Ponto
 
-                    Registrar Ponto
+                    </a>
+                <?php endif; ?>
 
-                </a>
+                <?php if (!is_admin()): ?>
+                    <a href="/month/report"
+                        class="
+                            flex items-center gap-4 px-4 py-4 rounded-xl
+                            <?= is_router('/month/report') ? 'text-blue-600 bg-blue-50 font-semibold' : '' ?>
+                    ">
 
-                <a href="/month/report"
-                    class="
-                        flex items-center gap-4 px-4 py-4 rounded-xl
-                        <?= is_router('/month/report') ? 'text-blue-600 bg-blue-50 font-semibold' : '' ?>
-                ">
+                        <i class="fa-regular fa-calendar"></i>
 
-                    <i class="fa-regular fa-calendar"></i>
+                        Relatório Mensal
 
-                    Relatório Mensal
+                    </a>
+                <?php endif; ?>
 
-                </a>
+                <?php if (!is_admin()): ?>
+                    <a href="/week/report"
+                        class="flex items-center gap-4 px-4 py-4 rounded-xl hover:bg-gray-100">
 
-                <a href="/week/report"
-                    class="flex items-center gap-4 px-4 py-4 rounded-xl hover:bg-gray-100">
+                        <i class="fa-solid fa-chart-column"></i>
 
-                    <i class="fa-solid fa-chart-column"></i>
+                        Relatório Semanal
 
-                    Relatório Semanal
+                    </a>
+                <?php endif; ?>
 
-                </a>
+                <?php if (!is_admin()): ?>
+                    <a href="#"
+                        class="flex items-center gap-4 px-4 py-4 rounded-xl hover:bg-gray-100">
 
-                <a href="#"
-                    class="flex items-center gap-4 px-4 py-4 rounded-xl hover:bg-gray-100">
+                        <i class="fa-solid fa-users"></i>
 
-                    <i class="fa-solid fa-users"></i>
+                        Usuários
 
-                    Usuários
-
-                </a>
+                    </a>
+                <?php endif; ?>
 
             </nav>
 
@@ -90,59 +97,59 @@
 
                 <?php if (isset($workingHourToday)): ?>
 
-                <div class="bg-gray-50 rounded-2xl p-5 flex items-center gap-4">
+                    <div class="bg-gray-50 rounded-2xl p-5 flex items-center gap-4">
 
-                    <div
-                        class="w-16 h-16 rounded-xl bg-blue-100 flex items-center justify-center">
+                        <div
+                            class="w-16 h-16 rounded-xl bg-blue-100 flex items-center justify-center">
 
-                        <i class="fa-regular fa-hourglass-half text-3xl text-blue-600"></i>
+                            <i class="fa-regular fa-hourglass-half text-3xl text-blue-600"></i>
 
-                    </div>
+                        </div>
 
-                    <div>
+                        <div>
 
-                        <?php
-                            /** @var \App\Models\WorkingHour|null $workingHourToday */
-                        ?>
-                        <h2 class="text-4xl font-bold text-blue-600 <?= 
-                            (($workingHourToday?->time1 && !$workingHourToday?->time2) ||
-                            ($workingHourToday?->time3 && !$workingHourToday?->time4))
-                            ? 'active-clock'
-                            : '' 
-                        ?>">
-                            <?= $workingHourToday->getWorkedTime() ?? '00:00' ?>
-                        </h2>
+                            <?php
+                                /** @var \App\Models\WorkingHour|null $workingHourToday */
+                            ?>
+                            <h2 class="text-4xl font-bold text-blue-600 <?= 
+                                (($workingHourToday?->time1 && !$workingHourToday?->time2) ||
+                                ($workingHourToday?->time3 && !$workingHourToday?->time4))
+                                ? 'active-clock'
+                                : '' 
+                            ?>">
+                                <?= $workingHourToday->getWorkedTime() ?? '00:00' ?>
+                            </h2>
 
-                        <p class="text-gray-500">
-                            Horas Trabalhadas
-                        </p>
+                            <p class="text-gray-500">
+                                Horas Trabalhadas
+                            </p>
 
-                    </div>
-
-                </div>
-
-                <div class="bg-gray-50 rounded-2xl p-5 flex items-center gap-4">
-
-                    <div
-                        class="w-16 h-16 rounded-xl bg-red-100 flex items-center justify-center">
-
-                        <i class="fa-regular fa-clock text-3xl text-red-500"></i>
+                        </div>
 
                     </div>
 
-                    <div>
+                    <div class="bg-gray-50 rounded-2xl p-5 flex items-center gap-4">
 
-                        <h2 class="text-4xl font-bold text-red-500">
-                            <?= $workingHourToday->getExitTime() ?? '00:00' ?>
-                        </h2>
+                        <div
+                            class="w-16 h-16 rounded-xl bg-red-100 flex items-center justify-center">
 
-                        <p class="text-gray-500">
-                            Hora de Saída
-                        </p>
+                            <i class="fa-regular fa-clock text-3xl text-red-500"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2 class="text-4xl font-bold text-red-500">
+                                <?= $workingHourToday->getExitTime() ?? '00:00' ?>
+                            </h2>
+
+                            <p class="text-gray-500">
+                                Hora de Saída
+                            </p>
+
+                        </div>
 
                     </div>
-
-                </div>
 
                 <?php endif; ?>
 

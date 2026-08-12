@@ -11,7 +11,8 @@ class Middleware
     ];
 
     private static array $middlewares = [
-        'auth' => CheckAuthenticationMiddleware::class
+        'auth' => CheckAuthenticationMiddleware::class,
+        'is_admin' => CheckAdminRule::class
     ];
 
     public static function getGlobalMiddlewares(): array

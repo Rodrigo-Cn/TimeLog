@@ -102,6 +102,13 @@ if (!function_exists('user')) {
     }
 }
 
+if (!function_exists('is_admin')) {
+    function is_admin()
+    {
+        return container(Authentication::class)->user()->is_admin === 1;
+    }
+}
+
 if (!function_exists('is_router')) {
     function is_router(string $router)
     {

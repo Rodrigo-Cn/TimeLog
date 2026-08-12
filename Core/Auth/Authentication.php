@@ -50,11 +50,13 @@ class Authentication
             ->first();
     }
 
-    public function attachUser(): void
+    public function attachUser(): self
     {
         if ($userId = $this->session->get('user.id')) {
             $this->user = $this->getUserById($userId);
         }
+
+        return $this;
     }
 
     public function user()

@@ -44,7 +44,15 @@ class AuthController
                 redirect('/login');
             }
 
-            redirect('/');
+            $user = container(Authentication::class)
+                ->attachUser()
+                ->user();
+
+            if ($user->is_admin) {
+                redirect('/month/report');
+            } else {
+                redirect('/');
+            }
         } else {
             $this->session->withErrors($validator->getErrors());
             $this->session->input($_POST);
