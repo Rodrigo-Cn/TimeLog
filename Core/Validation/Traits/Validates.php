@@ -54,9 +54,9 @@ trait Validates
 
     public function date(mixed $value): bool
     {
-        $dateObject = DateTime::createFromFormat('Y-m', $value);
+        $dateObject = DateTime::createFromFormat('Y-m-d', $value);
 
         return $dateObject
-            && $dateObject->format('Y-m') === $value;
+            && $dateObject->format('Y-m-d') === $value;
     }
 }

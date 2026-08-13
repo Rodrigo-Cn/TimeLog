@@ -82,8 +82,12 @@
                 <?php endif; ?>
 
                 <?php if (is_admin()): ?>
-                    <a href="#"
-                        class="flex items-center gap-4 px-4 py-4 rounded-xl hover:bg-gray-100">
+                    <a href="/users"
+                        class="
+                            flex items-center gap-4 px-4 py-4 rounded-xl
+                            <?= is_router('/users') ? 'text-blue-600 bg-blue-50 font-semibold' : '' ?>
+                    ">
+
 
                         <i class="fa-solid fa-users"></i>
 
@@ -197,11 +201,6 @@
                             <p class="text-sm text-gray-500"><?= user()->is_admin ? 'Administrador' : 'Colaborador' ?></p>
                         </div>
 
-                        <a href="/perfil"
-                            class="block px-5 py-3 hover:bg-gray-100">
-                            Meu Perfil
-                        </a>
-
                         <a href="/logout"
                             class="block px-5 py-3 text-red-600 hover:bg-red-50">
                             <i class="fa-solid fa-right-from-bracket mr-2"></i>
@@ -217,7 +216,7 @@
             <main class="flex-1 overflow-auto p-10">
 
                 <div id="notifications"
-                    class="fixed top-5 right-5 z-50 flex flex-col gap-3">
+                    class="fixed top-5 right-5 z-[10000] flex flex-col gap-3">
 
                     <?php if (!empty(flash('success'))): ?>
 
