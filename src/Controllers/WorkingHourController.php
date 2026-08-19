@@ -62,7 +62,7 @@ class WorkingHourController
         }
 
         if (!empty($_GET['date'])) {
-            $rules['date'] = ['date'];
+            $rules['date'] = ['string'];
         }
 
         $validator = new Validator($rules, $_GET);

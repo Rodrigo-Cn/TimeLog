@@ -28,10 +28,10 @@ class UserController
             [
                 'name' => ['required', 'string', 'min:3', 'max:150'],
                 'email' => ['required', 'string', 'email', 'min:5', 'max:300'],
-                'password' => ['required', 'string', 'min:6', 'max:255'],
                 'start_date' => ['required', 'date'],
                 'is_admin' => ['required', 'string'],
                 'hourly_salary' => ['required', 'string'],
+                'password' => ['required', 'string', 'min:3', 'max:150'],      
             ],
             $_POST
         );
@@ -40,6 +40,25 @@ class UserController
             $this->redirectWithValidationErrors($validator, 'new-user-modal');
         }
 
+        try {
+            extract($_POST);
+
+            $user = new User();
+
+            $user->name = $name;
+            $user->email = $email;
+            $user->start_date = $start_date;
+            $user->is_admin = $is_admin;
+            $user->hourly_salary = $hourly_salary;
+            $user->password = password_hash($password, PASSWORD_DEFAULT);
+
+            $user->insert();
+        } catch (Throwable $th) {
+            $this->session->flash('error', 'Ocorreu um erro ao editar usuário!');
+            redirect('/users');
+        }
+
+        $this->session->flash('success', 'Usuário criado com sucesso!');
         redirect('/users');
     }
 

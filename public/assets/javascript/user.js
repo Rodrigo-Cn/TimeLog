@@ -17,7 +17,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('edit-user-email').value = button.dataset.userEmail || '';
                 document.getElementById('edit-user-start-date').value = button.dataset.userStartDate || '';
                 document.getElementById('edit-user-salary').value = button.dataset.userSalary || '';
-                document.getElementById('edit-user-admin').value = button.dataset.userAdmin || '0';
+                const adminValue = button.dataset.userAdmin === '1' ? '1' : '0';
+                const adminSelect = document.getElementById('edit-user-admin');
+                adminSelect.value = adminValue;
+                adminSelect.selectedIndex = adminValue === '1' ? 1 : 0;
             }
 
             if (modal.id === 'delete-user-modal') {

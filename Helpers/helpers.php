@@ -112,6 +112,8 @@ if (!function_exists('is_admin')) {
 if (!function_exists('is_router')) {
     function is_router(string $router)
     {
-        return $_SERVER['REQUEST_URI'] === $router;
+        $search_router = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
+        return $search_router === $router;
     }
 }
