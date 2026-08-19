@@ -102,6 +102,45 @@ class Model
         }
     }
 
+    public function delete(): int
+    {
+        $this->bindings = [$this->values['id'] ?? null];
+        $this->query = "DELETE FROM " . static::$table . " WHERE id = ?";
+
+        try {
+            return $this->database
+                ->query($this->query, $this->bindings)
+                ->rowCount();
+        } finally {
+            $this->reset();
+        }
+    }
+
+    public function deleteWhere(array $filters = []): int
+    {
+        if (empty($filters)) {
+            return 0;
+        }
+
+        $conditions = [];
+        $this->bindings = [];
+
+        foreach ($filters as $column => $value) {
+            $conditions[] = "{$column} = ?";
+            $this->bindings[] = $value;
+        }
+
+        $this->query = "DELETE FROM " . static::$table . " WHERE " . implode(' AND ', $conditions);
+
+        try {
+            return $this->database
+                ->query($this->query, $this->bindings)
+                ->rowCount();
+        } finally {
+            $this->reset();
+        }
+    }
+
     public function where(array $filters = []): static
     {
         if (empty($filters)) {

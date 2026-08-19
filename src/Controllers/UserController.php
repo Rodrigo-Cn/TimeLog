@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\User;
+use App\Models\WorkingHour;
 use Core\Session\Session;
 use Core\Validation\Validator;
 use Throwable;
@@ -106,6 +107,46 @@ class UserController
         }
 
         $this->session->flash('success', 'Usuário editado com sucesso!');
+        redirect('/users');
+    }
+
+    public function delete()
+    {
+        $validator = new Validator(
+            [
+                'id' => ['required', 'string'],
+            ],
+            $_POST
+        );
+
+        if ($validator->fails()) {
+            $this->redirectWithValidationErrors($validator, 'delete-user-modal');
+        }
+
+        try {
+            $id = $_POST['id'];
+
+            $user = (new User())
+                ->select()
+                ->where(['id' => $id])
+                ->first();
+
+            if (!$user) {
+                $this->session->flash('error', 'Usuario nao encontrado.');
+                redirect('/users');
+            }
+
+            (new WorkingHour())
+                ->deleteWhere(['user_id' => $id]);
+
+            $user->delete();
+
+            $this->session->flash('success', 'Usuario excluido com sucesso!');
+        } catch (Throwable $th) {
+            $this->session->flash('error', 'Ocorreu um erro ao excluir usuario!');
+            redirect('/users');
+        }
+
         redirect('/users');
     }
 
