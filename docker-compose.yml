@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    container_name: php_app
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    env_file: 
+      - .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

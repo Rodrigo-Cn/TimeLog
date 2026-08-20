@@ -8,6 +8,8 @@ use Exception;
 use Psr\Container\ContainerInterface;
 use ReflectionClass;
 use ReflectionException;
+use ReflectionNamedType;
+use ReflectionParameter;
 
 class Container implements ContainerInterface
 {
@@ -64,20 +66,36 @@ class Container implements ContainerInterface
             $instances = [];
 
             foreach ($dependencies as $dependency) {
-                $dependency = $dependency->getClass()->getName();
-
-                if ($this->has($dependency)) {
-                    $instances[] = $this->get($dependency);
-                    continue;
-                }
-
-                $instances[] = $this->build($dependency);
+                $instances[] = $this->resolveDependency($dependency);
             }
 
             return $reflection->newInstanceArgs($instances);
         } catch (ReflectionException $e) {
             throw new Exception($concrete . " not is class");
         }
+    }
+
+    private function resolveDependency(ReflectionParameter $dependency): mixed
+    {
+        $type = $dependency->getType();
+
+        if (!$type instanceof ReflectionNamedType || $type->isBuiltin()) {
+            if ($dependency->isDefaultValueAvailable()) {
+                return $dependency->getDefaultValue();
+            }
+
+            throw new Exception(
+                'Unable to resolve dependency: ' . $dependency->getName()
+            );
+        }
+
+        $dependencyClass = $type->getName();
+
+        if ($this->has($dependencyClass)) {
+            return $this->get($dependencyClass);
+        }
+
+        return $this->build($dependencyClass);
     }
 
     public static function instance()

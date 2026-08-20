@@ -76,6 +76,10 @@ if (!function_exists('partial')) {
 if (!function_exists('redirect')) {
     function redirect(string $path): never
     {
+        if (headers_sent()) {
+            exit;
+        }
+
         header("Location: {$path}");
         exit;
     }
