@@ -119,7 +119,10 @@ class WorkingHourController
                 : '00:00:00';
         }
 
-        require view('month_report');
+        echo render('month_report', [
+            'workingHoursReport' => $workingHoursReport,
+            'users' => $users,
+        ]);
     }
 
     public function manageReport()
@@ -154,6 +157,10 @@ class WorkingHourController
             $monthWorkingHours
         ));
 
-        require view('manage_report');
+        echo render('manage_report', [
+            'employees' => $employees,
+            'absentEmployees' => $absentEmployees,
+            'monthWorkedSeconds' => $monthWorkedSeconds,
+        ]);
     }
 }

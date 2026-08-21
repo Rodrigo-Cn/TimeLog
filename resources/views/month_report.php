@@ -1,5 +1,3 @@
-<?php require partial('head'); ?>
-
 <section class="mx-auto w-full max-w-[96rem]">
 
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -33,6 +31,7 @@
                 <span class="relative block">
                     <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
                     <select name="user_id" class="w-full appearance-none rounded-xl border border-gray-200 bg-gray-50 px-11 py-3.5 text-gray-700 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+                        <option value="" <?= empty($_GET['user_id']) ? 'selected' : '' ?>>Todos os colaboradores</option>
                         <?php foreach($users ?? [] as $user): ?>
                             <option <?= isset($_GET['user_id']) && $_GET['user_id'] == $user->id ? 'selected' : '' ?> value="<?= $user->id ?>"><?= $user->name ?></option>
                         <?php endforeach; ?>
@@ -106,5 +105,3 @@
     </div>
 
 </section>
-
-<?php require partial('footer'); ?>

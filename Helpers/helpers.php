@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Core\Auth\Authentication;
 use Core\Container\Container;
+use Core\Html\View;
 use Core\Session\Session;
 
 if (!function_exists('dd')) {
@@ -69,7 +70,7 @@ if (!function_exists('abort')) {
 if (!function_exists('partial')) {
     function partial(string $view): string
     {
-        return view("includes/{$view}");
+        return view("/includes/{$view}");
     }
 }
 
@@ -119,5 +120,16 @@ if (!function_exists('is_router')) {
         $search_router = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
         return $search_router === $router;
+    }
+}
+
+if (!function_exists('render')) {
+    function render(string $view, array $data = [], string $template = 'default')
+    {
+        return (new View($template))
+            ->render(
+                $view, 
+                $data
+            );
     }
 }

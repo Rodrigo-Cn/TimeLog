@@ -1,5 +1,3 @@
-<?php require partial('head'); ?>
-
 <link rel="stylesheet" href="/assets/css/home.css">
 
 <?php
@@ -117,6 +115,3 @@
     </section>
 
 </section>
-
-
-<?php require partial('footer'); ?>

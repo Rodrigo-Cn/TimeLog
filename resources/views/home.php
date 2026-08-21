@@ -1,5 +1,3 @@
-<?php require partial('head'); ?>
-
 <link rel="stylesheet" href="/assets/css/home.css">
 
 <h1
@@ -101,5 +99,3 @@
     </form>
 
 </div>
-
-<?php require partial('footer'); ?>

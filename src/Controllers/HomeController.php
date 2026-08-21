@@ -27,6 +27,8 @@ class HomeController
             ]);
         }
 
-        require view('home');
+        echo render('home', [
+            'workingHourToday' => $workingHourToday
+        ]);
     }
 }

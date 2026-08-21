@@ -20,7 +20,9 @@ class UserController
             ->select()
             ->get();
 
-        require view('user');
+        echo render('user', [
+            'users' => $users
+        ]);
     }
 
     public function store() 

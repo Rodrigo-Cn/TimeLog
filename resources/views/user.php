@@ -1,5 +1,3 @@
-<?php require partial('head'); ?>
-
 <link rel="stylesheet" href="/assets/css/user.css">
 <script src="/assets/javascript/user.js" defer></script>
 
@@ -173,5 +171,3 @@ $fieldError = static fn(string $field): ?string => $errors[$field][0] ?? null;
         <form method="POST" action="/users/delete" class="flex flex-col-reverse gap-3 border-t border-gray-100 px-6 py-5 sm:flex-row sm:justify-end"><input id="delete-user-id" name="id" type="hidden"><button type="button" data-modal-close class="modal-secondary">Cancelar</button><button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3 font-semibold text-white transition hover:bg-red-700"><i class="fa-solid fa-trash-can"></i> Excluir usuário</button></form>
     </div>
 </div>
-
-<?php require partial('footer'); ?>

@@ -14,7 +14,7 @@ class AuthController
 
     public function index()
     {
-        require view('login');
+        echo render('login', [], 'empty');
     }
 
     public function authenticate()
