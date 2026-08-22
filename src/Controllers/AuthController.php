@@ -14,7 +14,7 @@ class AuthController
 
     public function index()
     {
-        echo render('login', [], 'empty');
+        response(render('login', [], 'empty'))->send();
     }
 
     public function authenticate()
@@ -63,6 +63,6 @@ class AuthController
     public function logout()
     {
         container(Authentication::class)->logout();
-        redirect('login');
+        redirect('/login');
     }
 }

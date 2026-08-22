@@ -119,10 +119,10 @@ class WorkingHourController
                 : '00:00:00';
         }
 
-        echo render('month_report', [
+        response(render('month_report', [
             'workingHoursReport' => $workingHoursReport,
             'users' => $users,
-        ]);
+        ]))->send();
     }
 
     public function manageReport()
@@ -157,10 +157,10 @@ class WorkingHourController
             $monthWorkingHours
         ));
 
-        echo render('manage_report', [
+        response(render('manage_report', [
             'employees' => $employees,
             'absentEmployees' => $absentEmployees,
             'monthWorkedSeconds' => $monthWorkedSeconds,
-        ]);
+        ]))->send();
     }
 }

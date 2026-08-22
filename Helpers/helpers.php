@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 use Core\Auth\Authentication;
 use Core\Container\Container;
-use Core\Html\View;
+use Core\Http\Redirect;
+use Core\Http\Response;
+use Core\Http\View;
 use Core\Session\Session;
 
 if (!function_exists('dd')) {
@@ -77,11 +79,8 @@ if (!function_exists('partial')) {
 if (!function_exists('redirect')) {
     function redirect(string $path): never
     {
-        if (headers_sent()) {
-            exit;
-        }
+        (new Redirect($path))->send();
 
-        header("Location: {$path}");
         exit;
     }
 }
@@ -131,5 +130,12 @@ if (!function_exists('render')) {
                 $view, 
                 $data
             );
+    }
+}
+
+if (!function_exists('response')) {
+    function response(mixed $content = '', int $statusCode = Response::OK, array $headers = []): Response
+    {
+        return new Response($content, $statusCode, $headers);
     }
 }

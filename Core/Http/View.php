@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Html;
+namespace Core\Http;
 
 class View
 {

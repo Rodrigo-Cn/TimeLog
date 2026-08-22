@@ -3,7 +3,6 @@
 namespace App\Controllers;
 
 use App\Models\WorkingHour;
-use Core\Auth\Authentication;
 
 class HomeController
 {
@@ -27,8 +26,8 @@ class HomeController
             ]);
         }
 
-        echo render('home', [
+        response(render('home', [
             'workingHourToday' => $workingHourToday
-        ]);
+        ]))->send();
     }
 }

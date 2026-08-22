@@ -20,9 +20,9 @@ class UserController
             ->select()
             ->get();
 
-        echo render('user', [
+        response(render('user', [
             'users' => $users
-        ]);
+        ]))->send();
     }
 
     public function store() 
